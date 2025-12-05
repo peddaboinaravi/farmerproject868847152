@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Add Record</h3>
+<form method="POST">
+    <div class="mb-2">
+        <label>Farmer Name</label>
+        <input type="text" name="farmer" class="form-control" required>
+    </div>
+    <div class="mb-2">
+        <label>Date</label>
+        <input type="date" name="date" class="form-control" required>
+    </div>
+    <div class="mb-2">
+        <label>Start Time</label>
+        <input type="time" name="start" class="form-control" required>
+    </div>
+    <div class="mb-2">
+        <label>End Time</label>
+        <input type="time" name="end" class="form-control" required>
+    </div>
+    <button class="btn btn-primary">Save</button>
+</form>
+{% endblock %}

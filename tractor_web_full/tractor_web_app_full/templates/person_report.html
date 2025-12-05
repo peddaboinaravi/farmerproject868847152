@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Farmer Report</h3>
+<form method="POST">
+    <input type="text" name="farmer" class="form-control mb-3" placeholder="Enter Farmer Name" required>
+    <button class="btn btn-warning">Show Report</button>
+</form>
+
+{% if error %}
+<div class="alert alert-danger mt-3">{{ error }}</div>
+{% endif %}
+
+{% if rows %}
+<hr>
+<h4>Report for {{ farmer }}</h4>
+
+<table class="table table-bordered">
+<tr><th>Date</th><th>Start</th><th>End</th><th>Hours</th><th>Edit</th><th>Delete</th></tr>
+{% for r in rows %}
+<tr>
+    <td>{{ r.work_date }}</td>
+    <td>{{ r.start_time }}</td>
+    <td>{{ r.end_time }}</td>
+    <td>{{ r.total_hours }}</td>
+    <td><a href="/edit/{{ r.id }}" class="btn btn-sm btn-info">Edit</a></td>
+    <td><a href="/delete/{{ r.id }}" class="btn btn-sm btn-danger">Delete</a></td>
+</tr>
+{% endfor %}
+</table>
+
+<h4>Total Hours = {{ total_hours }}</h4>
+<h4>Total Money = ₹{{ total_money }}</h4>
+
+<h4 class="mt-4">Daily Totals</h4>
+<table class="table table-bordered">
+<tr><th>Date</th><th>Total Hours</th></tr>
+{% for d in daily_rows %}
+<tr>
+    <td>{{ d.work_date }}</td>
+    <td>{{ d.daily_total }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endif %}
+{% endblock %}
